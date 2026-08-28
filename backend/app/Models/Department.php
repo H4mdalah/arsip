@@ -11,6 +11,11 @@ class Department extends Model
 
     protected $fillable = ['name', 'description', 'code'];
 
+    public function divisions()
+    {
+        return $this->hasMany(Division::class);
+    }
+
     public function users()
     {
         return $this->hasMany(User::class);

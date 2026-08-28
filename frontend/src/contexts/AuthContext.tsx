@@ -9,11 +9,17 @@ interface User {
   email: string;
   role: 'admin' | 'department_head' | 'staff';
   department_id: number | null;
+  division_id?: number | null;
   is_active: boolean;
   department?: {
     id: number;
     name: string;
     code: string;
+  };
+  division?: {
+    id: number;
+    name: string;
+    code: string | null;
   };
 }
 

@@ -16,6 +16,7 @@ class Document extends Model
         'document_number',
         'category_id',
         'department_id',
+        'division_id',
         'classification',
         'file_path',
         'file_name',
@@ -24,6 +25,7 @@ class Document extends Model
         'version',
         'tags',
         'keywords',
+        'archive_date',
         'expiry_date',
         'retention_period',
         'status',
@@ -33,6 +35,7 @@ class Document extends Model
     protected $casts = [
         'tags' => 'array',
         'keywords' => 'array',
+        'archive_date' => 'date',
         'expiry_date' => 'date',
         'file_size' => 'integer',
     ];
@@ -45,6 +48,11 @@ class Document extends Model
     public function department()
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function division()
+    {
+        return $this->belongsTo(Division::class);
     }
 
     public function creator()

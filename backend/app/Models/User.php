@@ -18,6 +18,7 @@ class User extends Authenticatable
         'password',
         'role',
         'department_id',
+        'division_id',
         'is_active',
     ];
 
@@ -38,6 +39,11 @@ class User extends Authenticatable
     public function department()
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function division()
+    {
+        return $this->belongsTo(Division::class);
     }
 
     public function documents()

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppLayout from "@/components/AppLayout";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import Providers from "@/providers/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sistem Arsip - Manajemen Dokumen",
-  description: "Sistem pengelolaan dan pelacakan arsip dokumen",
+  title: "Sistem Arsip DPDU - Holding PTPN III (Persero)",
+  description: "Sistem Pengarsipan & Manajemen Dokumen Divisi Pengadaan dan Umum (DPDU) Holding Perkebunan Nusantara PTPN III (Persero)",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full">
         <ThemeProvider>
-          <AppLayout>{children}</AppLayout>
+          <Providers>
+            <AppLayout>{children}</AppLayout>
+          </Providers>
         </ThemeProvider>
       </body>
     </html>

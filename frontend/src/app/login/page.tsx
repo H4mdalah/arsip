@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useRouter } from 'next/navigation';
-import { FileText, Loader2, Moon, Sun } from 'lucide-react';
+import { Archive, Loader2, Moon, Sun, Lock, Mail, Building } from 'lucide-react';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@arsip.go.id');
+  const [password, setPassword] = useState('password');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -25,85 +25,119 @@ export default function LoginPage() {
       router.push('/dashboard');
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
-      setError(error.response?.data?.message || 'Login failed');
+      setError(error.response?.data?.message || 'Email atau password salah');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white dark:bg-gray-900 rounded-lg shadow-md border dark:border-gray-800">
-        <div className="flex justify-end">
+    <div className="min-h-screen flex items-center justify-center bg-slate-100/70 dark:bg-slate-950 p-4 transition-colors">
+      <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-8 space-y-6 relative overflow-hidden">
+        {/* Top Header Actions */}
+        <div className="flex items-center justify-between">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold border border-indigo-200/50">
+            <Building className="h-3 w-3" /> PTPN III (Persero)
+          </div>
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+            className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition cursor-pointer"
             title={theme === 'light' ? 'Beralih ke mode gelap' : 'Beralih ke mode terang'}
           >
-            {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
         </div>
 
-        <div className="text-center">
-          <FileText className="mx-auto h-12 w-12 text-blue-600" />
-          <h2 className="mt-4 text-3xl font-bold text-gray-900 dark:text-gray-100">Sistem Arsip</h2>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Silakan masuk ke akun Anda</p>
+        {/* Logo and App Title */}
+        <div className="text-center space-y-2">
+          <div className="h-14 w-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-indigo-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-indigo-500/25">
+            <Archive className="h-7 w-7" />
+          </div>
+          <h2 className="text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+            Sistem Arsip DPDU
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium max-w-xs mx-auto">
+            Divisi Pengadaan dan Umum<br />
+            <strong className="text-slate-700 dark:text-slate-300">Holding Perkebunan Nusantara PTPN III (Persero)</strong>
+          </p>
         </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        {/* Form Login */}
+        <form className="space-y-4 pt-2" onSubmit={handleSubmit}>
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/50 dark:text-red-200 border border-red-200 dark:border-red-800 text-red-600 px-4 py-3 rounded-md text-sm">
+            <div className="bg-rose-50 dark:bg-rose-950/60 dark:text-rose-200 border border-rose-200 dark:border-rose-800 text-rose-600 px-4 py-3 rounded-xl text-xs font-semibold">
               {error}
             </div>
           )}
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Email
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              Alamat Email Akun
             </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-              placeholder="Masukkan email"
-            />
+            <div className="relative">
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                placeholder="nama@arsip.go.id"
+              />
+            </div>
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Password
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              Kata Sandi / Password
             </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-              placeholder="Masukkan password"
-            />
+            <div className="relative">
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                placeholder="••••••••"
+              />
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 dark:focus:ring-offset-gray-900"
+            className="w-full flex justify-center items-center py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-600/25 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50 transition cursor-pointer"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin mr-2" />
             ) : null}
-            Masuk
+            Masuk ke Sistem
           </button>
         </form>
 
-        <div className="mt-6 border-t dark:border-gray-800 pt-4">
-          <p className="text-xs text-gray-500 dark:text-gray-400 text-center">Demo Accounts:</p>
-          <div className="mt-2 text-xs text-gray-600 dark:text-gray-400 space-y-1">
-            <p><strong className="dark:text-gray-300">Admin:</strong> admin@arsip.go.id / password</p>
-            <p><strong className="dark:text-gray-300">Staff:</strong> staff.umum@arsip.go.id / password</p>
+        {/* Demo Accounts */}
+        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
+          <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">
+            Akun Percobaan (Password: password)
+          </p>
+          <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+            <button
+              type="button"
+              onClick={() => { setEmail('admin@arsip.go.id'); setPassword('password'); }}
+              className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-left transition"
+            >
+              <strong className="block text-slate-800 dark:text-slate-200">Admin Utama</strong>
+              <span className="truncate block font-mono text-[10px]">admin@arsip.go.id</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setEmail('staff.umum@arsip.go.id'); setPassword('password'); }}
+              className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-left transition"
+            >
+              <strong className="block text-slate-800 dark:text-slate-200">Staff Pengadaan/Umum</strong>
+              <span className="truncate block font-mono text-[10px]">staff.umum@arsip.go.id</span>
+            </button>
           </div>
         </div>
       </div>

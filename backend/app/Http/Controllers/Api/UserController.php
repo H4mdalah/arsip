@@ -3,26 +3,33 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $query = User::with('department');
+        $query = User::with(['department', 'division']);
 
-        if ($request->has('role')) {
+        if ($request->filled('role')) {
             $query->where('role', $request->role);
         }
 
-        if ($request->has('department_id')) {
+        if ($request->filled('department_id')) {
             $query->where('department_id', $request->department_id);
         }
 
-        if ($request->has('search')) {
+        if ($request->filled('division_id')) {
+            $query->where('division_id', $request->division_id);
+        }
+
+        if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
@@ -30,64 +37,78 @@ class UserController extends Controller
             });
         }
 
-        $users = $query->latest()->paginate($request->get('per_page', 15));
+        $perPage = $request->input('per_page', 10);
+        $users = $query->latest('id')->paginate($perPage);
 
-        return response()->json($users);
+        return UserResource::collection($users);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', Password::min(6)],
             'role' => 'required|in:admin,department_head,staff',
             'department_id' => 'nullable|exists:departments,id',
+            'division_id' => 'nullable|exists:divisions,id',
             'is_active' => 'boolean',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
-
         $user = User::create($validated);
+        $user->load(['department', 'division']);
 
-        return response()->json($user->load('department'), 201);
+        return response()->json([
+            'message' => 'Pengguna berhasil ditambahkan',
+            'data' => new UserResource($user),
+        ], 201);
     }
 
-    public function show(User $user)
+    public function show(User $user): JsonResponse
     {
-        $user->load('department');
+        $user->load(['department', 'division']);
 
-        return response()->json($user);
+        return response()->json([
+            'data' => new UserResource($user),
+        ]);
     }
 
-    public function update(Request $request, User $user)
+    public function update(Request $request, User $user): JsonResponse
     {
         $validated = $request->validate([
-            'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|max:255|unique:users,email,' . $user->id,
-            'password' => ['sometimes', 'confirmed', Password::min(8)],
-            'role' => 'sometimes|in:admin,department_head,staff',
+            'name' => 'sometimes|required|string|max:255',
+            'email' => 'sometimes|required|email|max:255|unique:users,email,' . $user->id,
+            'password' => ['nullable', Password::min(6)],
+            'role' => 'sometimes|required|in:admin,department_head,staff',
             'department_id' => 'nullable|exists:departments,id',
+            'division_id' => 'nullable|exists:divisions,id',
             'is_active' => 'boolean',
         ]);
 
-        if (isset($validated['password'])) {
+        if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
+        } else {
+            unset($validated['password']);
         }
 
         $user->update($validated);
+        $user->load(['department', 'division']);
 
-        return response()->json($user->load('department'));
+        return response()->json([
+            'message' => 'Pengguna berhasil diperbarui',
+            'data' => new UserResource($user),
+        ]);
     }
 
-    public function destroy(User $user)
+    public function destroy(Request $request, User $user): JsonResponse
     {
-        if ($user->id === auth()->id()) {
-            return response()->json(['message' => 'Cannot delete your own account'], 422);
+        if ($user->id === $request->user()?->id) {
+            return response()->json(['message' => 'Tidak dapat menghapus akun Anda sendiri'], 422);
         }
 
         $user->delete();
 
-        return response()->json(['message' => 'User deleted']);
+        return response()->json(['message' => 'Pengguna berhasil dihapus']);
     }
 }

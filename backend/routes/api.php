@@ -2,18 +2,22 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DepartmentController;
+use App\Http\Controllers\Api\DivisionController;
 use App\Http\Controllers\Api\DocumentBorrowingController;
 use App\Http\Controllers\Api\DocumentCategoryController;
 use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Public routes
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+// Public authentication routes (with throttle)
+Route::middleware('throttle:60,1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Protected routes
+// Protected routes (Sanctum)
 Route::middleware('auth:sanctum')->group(function () {
+    // Auth profile
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
     Route::put('/user/profile', [AuthController::class, 'updateProfile']);
@@ -21,15 +25,15 @@ Route::middleware('auth:sanctum')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DocumentBorrowingController::class, 'dashboardStats']);
 
-    // Documents - all authenticated users can view
+    // Documents - Read
     Route::get('/documents', [DocumentController::class, 'index']);
     Route::get('/documents/{document}', [DocumentController::class, 'show']);
     Route::get('/documents/{document}/versions', [DocumentController::class, 'getVersions']);
     Route::get('/documents/{document}/download', [DocumentController::class, 'download']);
 
-    // Documents - create/edit (department_head and admin)
+    // Documents - Write (admin, department_head, staff)
+    Route::post('/documents', [DocumentController::class, 'store']);
     Route::middleware(['role:admin,department_head'])->group(function () {
-        Route::post('/documents', [DocumentController::class, 'store']);
         Route::put('/documents/{document}', [DocumentController::class, 'update']);
         Route::delete('/documents/{document}', [DocumentController::class, 'destroy']);
     });
@@ -54,15 +58,26 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/departments/{department}', [DepartmentController::class, 'destroy']);
     });
 
+    // Divisions
+    Route::get('/divisions', [DivisionController::class, 'index']);
+    Route::get('/divisions/{division}', [DivisionController::class, 'show']);
+
+    Route::middleware('role:admin')->group(function () {
+        Route::post('/divisions', [DivisionController::class, 'store']);
+        Route::put('/divisions/{division}', [DivisionController::class, 'update']);
+        Route::delete('/divisions/{division}', [DivisionController::class, 'destroy']);
+    });
+
     // Borrowings
     Route::get('/borrowings', [DocumentBorrowingController::class, 'index']);
     Route::get('/borrowings/overdue', [DocumentBorrowingController::class, 'overdue']);
     Route::get('/borrowings/my', [DocumentBorrowingController::class, 'myBorrowings']);
     Route::post('/borrowings', [DocumentBorrowingController::class, 'store']);
     Route::get('/borrowings/{documentBorrowing}', [DocumentBorrowingController::class, 'show']);
+    Route::get('/borrowings/{documentBorrowing}/proof', [DocumentBorrowingController::class, 'streamProof']);
     Route::put('/borrowings/{documentBorrowing}/return', [DocumentBorrowingController::class, 'returnDocument']);
 
-    // Users - admin only
+    // Users - Admin only
     Route::middleware('role:admin')->group(function () {
         Route::get('/users', [UserController::class, 'index']);
         Route::post('/users', [UserController::class, 'store']);
