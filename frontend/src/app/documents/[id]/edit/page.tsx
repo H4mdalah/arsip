@@ -110,38 +110,41 @@ export default function EditDocumentPage() {
     );
   }
 
+  const inputClass = "w-full px-3 py-2 border rounded-lg text-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500";
+  const labelClass = "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1";
+
   return (
     <div className="p-6 lg:p-8 max-w-3xl">
       <div className="flex items-center gap-4 mb-6">
-        <button onClick={() => router.back()} className="p-2 hover:bg-gray-100 rounded-lg">
-          <ArrowLeft className="h-5 w-5" />
+        <button onClick={() => router.back()} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+          <ArrowLeft className="h-5 w-5 text-gray-700 dark:text-gray-300" />
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Edit Dokumen</h1>
-          <p className="text-gray-600">Perbarui informasi dokumen</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Edit Dokumen</h1>
+          <p className="text-gray-600 dark:text-gray-400">Perbarui informasi dokumen</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border dark:border-gray-800 p-6 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Judul Dokumen *</label>
+            <label className={labelClass}>Judul Dokumen *</label>
             <input
               type="text"
               required
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Kategori *</label>
+            <label className={labelClass}>Kategori *</label>
             <select
               required
               value={form.category_id}
               onChange={(e) => setForm({ ...form, category_id: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             >
               <option value="">Pilih Kategori</option>
               {categories.map((cat) => (
@@ -151,12 +154,12 @@ export default function EditDocumentPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Departemen *</label>
+            <label className={labelClass}>Departemen *</label>
             <select
               required
               value={form.department_id}
               onChange={(e) => setForm({ ...form, department_id: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             >
               <option value="">Pilih Departemen</option>
               {departments.map((dept) => (
@@ -166,11 +169,11 @@ export default function EditDocumentPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Klasifikasi</label>
+            <label className={labelClass}>Klasifikasi</label>
             <select
               value={form.classification}
               onChange={(e) => setForm({ ...form, classification: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             >
               <option value="public">Publik</option>
               <option value="internal">Internal</option>
@@ -180,11 +183,11 @@ export default function EditDocumentPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+            <label className={labelClass}>Status</label>
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             >
               <option value="active">Aktif</option>
               <option value="archived">Diarsipkan</option>
@@ -193,82 +196,82 @@ export default function EditDocumentPage() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+            <label className={labelClass}>Deskripsi</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
               rows={3}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tags (pisahkan dengan koma)</label>
+            <label className={labelClass}>Tags (pisahkan dengan koma)</label>
             <input
               type="text"
               value={form.tags}
               onChange={(e) => setForm({ ...form, tags: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Kata Kunci (pisahkan dengan koma)</label>
+            <label className={labelClass}>Kata Kunci (pisahkan dengan koma)</label>
             <input
               type="text"
               value={form.keywords}
               onChange={(e) => setForm({ ...form, keywords: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tanggal Kedaluwarsa</label>
+            <label className={labelClass}>Tanggal Kedaluwarsa</label>
             <input
               type="date"
               value={form.expiry_date}
               onChange={(e) => setForm({ ...form, expiry_date: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Masa Simpan (hari)</label>
+            <label className={labelClass}>Masa Simpan (hari)</label>
             <input
               type="number"
               min="1"
               value={form.retention_period}
               onChange={(e) => setForm({ ...form, retention_period: e.target.value })}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Upload File Baru (opsional)</label>
+            <label className={labelClass}>Upload File Baru (opsional)</label>
             <input
               type="file"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="w-full px-3 py-2 border rounded-lg text-sm"
+              className={inputClass}
               accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.png"
             />
           </div>
 
           {file && (
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Catatan Perubahan Versi</label>
+              <label className={labelClass}>Catatan Perubahan Versi</label>
               <input
                 type="text"
                 value={form.changes_notes}
                 onChange={(e) => setForm({ ...form, changes_notes: e.target.value })}
-                className="w-full px-3 py-2 border rounded-lg text-sm"
+                className={inputClass}
                 placeholder="Jelaskan perubahan yang dilakukan..."
               />
             </div>
           )}
         </div>
 
-        <div className="flex gap-3 justify-end pt-4 border-t">
-          <button type="button" onClick={() => router.back()} className="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">
+        <div className="flex gap-3 justify-end pt-4 border-t dark:border-gray-800">
+          <button type="button" onClick={() => router.back()} className="px-4 py-2 border dark:border-gray-700 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300">
             Batal
           </button>
           <button type="submit" disabled={loading} className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2">

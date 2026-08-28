@@ -99,10 +99,10 @@ export default function DocumentsPage() {
   };
 
   const classificationColors: Record<string, string> = {
-    public: 'bg-green-100 text-green-800',
-    internal: 'bg-blue-100 text-blue-800',
-    confidential: 'bg-yellow-100 text-yellow-800',
-    secret: 'bg-red-100 text-red-800',
+    public: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300',
+    internal: 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300',
+    confidential: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300',
+    secret: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300',
   };
 
   const classificationLabels: Record<string, string> = {
@@ -112,12 +112,14 @@ export default function DocumentsPage() {
     secret: 'Sangat Rahasia',
   };
 
+  const inputClass = "px-3 py-2 border rounded-lg text-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500";
+
   return (
     <div className="p-6 lg:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dokumen</h1>
-          <p className="text-gray-600">Kelola semua dokumen arsip</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Dokumen</h1>
+          <p className="text-gray-600 dark:text-gray-400">Kelola semua dokumen arsip</p>
         </div>
         {(isAdmin || isDepartmentHead) && (
           <Link
@@ -130,22 +132,22 @@ export default function DocumentsPage() {
         )}
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border p-4 mb-6">
+      <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border dark:border-gray-800 p-4 mb-6">
         <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-3">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
             <input
               type="text"
               placeholder="Cari dokumen..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className={`w-full pl-10 pr-4 py-2 border rounded-lg text-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
             />
           </div>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 border rounded-lg text-sm"
+            className={inputClass}
           >
             <option value="">Semua Kategori</option>
             {categories.map((cat) => (
@@ -155,7 +157,7 @@ export default function DocumentsPage() {
           <select
             value={departmentFilter}
             onChange={(e) => setDepartmentFilter(e.target.value)}
-            className="px-3 py-2 border rounded-lg text-sm"
+            className={inputClass}
           >
             <option value="">Semua Departemen</option>
             {departments.map((dept) => (
@@ -165,7 +167,7 @@ export default function DocumentsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border rounded-lg text-sm"
+            className={inputClass}
           >
             <option value="">Semua Status</option>
             <option value="active">Aktif</option>
@@ -175,43 +177,43 @@ export default function DocumentsPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border dark:border-gray-800 overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto" />
           </div>
         ) : documents.length === 0 ? (
-          <div className="p-8 text-center text-gray-500">
+          <div className="p-8 text-center text-gray-500 dark:text-gray-400">
             Tidak ada dokumen ditemukan
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+              <thead className="bg-gray-50 dark:bg-gray-800/50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dokumen</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Departemen</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Klasifikasi</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dibuat</th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Dokumen</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Kategori</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Departemen</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Klasifikasi</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Status</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Dibuat</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
                 {documents.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-gray-50">
+                  <tr key={doc.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <FileText className="h-5 w-5 text-gray-400" />
+                        <FileText className="h-5 w-5 text-gray-400 dark:text-gray-500" />
                         <div>
-                          <p className="font-medium text-gray-900 text-sm">{doc.title}</p>
-                          <p className="text-xs text-gray-500">{doc.document_number} | v{doc.version}</p>
+                          <p className="font-medium text-gray-900 dark:text-gray-100 text-sm">{doc.title}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{doc.document_number} | v{doc.version}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{doc.category?.name}</td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{doc.department?.name}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{doc.category?.name}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{doc.department?.name}</td>
                     <td className="px-4 py-3">
                       <span className={`text-xs px-2 py-1 rounded-full ${classificationColors[doc.classification] || ''}`}>
                         {classificationLabels[doc.classification] || doc.classification}
@@ -219,28 +221,28 @@ export default function DocumentsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <span className={`text-xs px-2 py-1 rounded-full ${
-                        doc.status === 'active' ? 'bg-green-100 text-green-800' :
-                        doc.status === 'archived' ? 'bg-gray-100 text-gray-800' :
-                        'bg-red-100 text-red-800'
+                        doc.status === 'active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' :
+                        doc.status === 'archived' ? 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300' :
+                        'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'
                       }`}>
                         {doc.status === 'active' ? 'Aktif' :
                          doc.status === 'archived' ? 'Diarsipkan' : 'Dihapus'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-500">
+                    <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
                       {format(new Date(doc.created_at), 'dd MMM yyyy')}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <Link href={`/documents/${doc.id}`} className="p-1.5 text-gray-400 hover:text-blue-600 rounded">
+                        <Link href={`/documents/${doc.id}`} className="p-1.5 text-gray-400 hover:text-blue-600 dark:text-gray-500 dark:hover:text-blue-400 rounded">
                           <Eye className="h-4 w-4" />
                         </Link>
                         {(isAdmin || isDepartmentHead) && (
                           <>
-                            <Link href={`/documents/${doc.id}/edit`} className="p-1.5 text-gray-400 hover:text-yellow-600 rounded">
+                            <Link href={`/documents/${doc.id}/edit`} className="p-1.5 text-gray-400 hover:text-yellow-600 dark:text-gray-500 dark:hover:text-yellow-400 rounded">
                               <Edit className="h-4 w-4" />
                             </Link>
-                            <button onClick={() => void handleDelete(doc.id)} className="p-1.5 text-gray-400 hover:text-red-600 rounded">
+                            <button onClick={() => void handleDelete(doc.id)} className="p-1.5 text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400 rounded">
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </>
@@ -255,20 +257,20 @@ export default function DocumentsPage() {
         )}
 
         {lastPage > 1 && (
-          <div className="px-4 py-3 border-t flex items-center justify-between">
-            <p className="text-sm text-gray-500">Halaman {currentPage} dari {lastPage}</p>
+          <div className="px-4 py-3 border-t dark:border-gray-800 flex items-center justify-between">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Halaman {currentPage} dari {lastPage}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => void fetchDocuments(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-3 py-1 text-sm border rounded disabled:opacity-50"
+                className="px-3 py-1 text-sm border dark:border-gray-700 rounded disabled:opacity-50 text-gray-700 dark:text-gray-300"
               >
                 Sebelumnya
               </button>
               <button
                 onClick={() => void fetchDocuments(currentPage + 1)}
                 disabled={currentPage === lastPage}
-                className="px-3 py-1 text-sm border rounded disabled:opacity-50"
+                className="px-3 py-1 text-sm border dark:border-gray-700 rounded disabled:opacity-50 text-gray-700 dark:text-gray-300"
               >
                 Selanjutnya
               </button>

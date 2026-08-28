@@ -82,53 +82,56 @@ export default function CategoriesPage() {
 
   const parentCategories = categories.filter((c) => !c.parent_id);
 
+  const inputClass = "w-full px-3 py-2 border rounded-lg text-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500";
+  const labelClass = "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1";
+
   return (
     <div className="p-6 lg:p-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Kategori Dokumen</h1>
-          <p className="text-gray-600">Kelola kategori untuk pengelompokan dokumen</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Kategori Dokumen</h1>
+          <p className="text-gray-600 dark:text-gray-400">Kelola kategori untuk pengelompokan dokumen</p>
         </div>
         <button onClick={openCreate} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium">
           <Plus className="h-4 w-4" /> Tambah Kategori
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border dark:border-gray-800 overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto" />
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+              <thead className="bg-gray-50 dark:bg-gray-800/50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Induk</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Deskripsi</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Jumlah Dokumen</th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Kategori</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Induk</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Deskripsi</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah Dokumen</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
                 {categories.map((cat) => (
-                  <tr key={cat.id} className="hover:bg-gray-50">
+                  <tr key={cat.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <FolderOpen className="h-4 w-4 text-gray-400" />
-                        <span className="font-medium text-gray-900 text-sm">{cat.name}</span>
+                        <FolderOpen className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                        <span className="font-medium text-gray-900 dark:text-gray-100 text-sm">{cat.name}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{cat.parent?.name || '-'}</td>
-                    <td className="px-4 py-3 text-sm text-gray-500 max-w-xs truncate">{cat.description || '-'}</td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{cat.documents_count}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{cat.parent?.name || '-'}</td>
+                    <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 max-w-xs truncate">{cat.description || '-'}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{cat.documents_count}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => openEdit(cat)} className="p-1.5 text-gray-400 hover:text-yellow-600 rounded">
+                        <button onClick={() => openEdit(cat)} className="p-1.5 text-gray-400 hover:text-yellow-600 dark:text-gray-500 dark:hover:text-yellow-400 rounded">
                           <Edit className="h-4 w-4" />
                         </button>
-                        <button onClick={() => void handleDelete(cat.id)} className="p-1.5 text-gray-400 hover:text-red-600 rounded">
+                        <button onClick={() => void handleDelete(cat.id)} className="p-1.5 text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400 rounded">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
@@ -143,18 +146,18 @@ export default function CategoriesPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
-            <div className="px-6 py-4 border-b">
-              <h3 className="font-semibold text-gray-900">{editCat ? 'Edit Kategori' : 'Tambah Kategori Baru'}</h3>
+          <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div className="px-6 py-4 border-b dark:border-gray-800">
+              <h3 className="font-semibold text-gray-900 dark:text-gray-100">{editCat ? 'Edit Kategori' : 'Tambah Kategori Baru'}</h3>
             </div>
             <form onSubmit={(e) => void handleSubmit(e)} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nama Kategori *</label>
-                <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" placeholder="Contoh: Surat Masuk" />
+                <label className={labelClass}>Nama Kategori *</label>
+                <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} placeholder="Contoh: Surat Masuk" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Kategori Induk</label>
-                <select value={form.parent_id} onChange={(e) => setForm({ ...form, parent_id: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm">
+                <label className={labelClass}>Kategori Induk</label>
+                <select value={form.parent_id} onChange={(e) => setForm({ ...form, parent_id: e.target.value })} className={inputClass}>
                   <option value="">Tidak ada induk (kategori utama)</option>
                   {parentCategories.map((cat) => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -162,11 +165,11 @@ export default function CategoriesPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" rows={3} placeholder="Deskripsi kategori..." />
+                <label className={labelClass}>Deskripsi</label>
+                <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputClass} rows={3} placeholder="Deskripsi kategori..." />
               </div>
               <div className="flex gap-3 justify-end pt-2">
-                <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50">Batal</button>
+                <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 border dark:border-gray-700 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300">Batal</button>
                 <button type="submit" disabled={saving} className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2">
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   Simpan
