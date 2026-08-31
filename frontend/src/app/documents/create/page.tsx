@@ -131,7 +131,7 @@ export default function CreateDocumentPage() {
         </button>
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-            Perekaman & Entry Dokumen Arsip
+            Tambahkan Data Arsip Baru
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Isi formulir pencatatan arsip DPDU secara akurat beserta relasi divisi dan lampiran berkas
